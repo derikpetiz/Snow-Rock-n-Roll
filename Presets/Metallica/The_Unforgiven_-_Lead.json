@@ -1,0 +1,21 @@
+{
+  "format": "cuvave-preset-studio-preset-v1",
+  "name": "Metallica - The Unforgiven - Lead",
+  "notes": "Lead com sustain e delay moderado. Preset autoral inspirado no estilo; nao e preset oficial nem copia exata da gravacao. Usa gabinete interno, sem IR externo.",
+  "params": {
+    "type": 8,
+    "gain": 6,
+    "tone": 9,
+    "reverb": 4,
+    "feedback": 25,
+    "volume": 108,
+    "time": 14,
+    "mix": 22,
+    "modulation": 8,
+    "cabinet": 6,
+    "irSection": 0,
+    "delaySection": 1,
+    "toneSection": 1
+  },
+  "exportedAt": "2026-12-18T00:00:00+00:00"
+}

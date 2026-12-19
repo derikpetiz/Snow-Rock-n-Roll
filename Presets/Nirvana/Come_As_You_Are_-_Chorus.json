@@ -1,0 +1,21 @@
+{
+  "format": "cuvave-preset-studio-preset-v1",
+  "name": "Nirvana - Come As You Are - Chorus",
+  "notes": "Clean/modulado com chorus evidente para a introdução. Preset autoral inspirado no estilo; nao e preset oficial nem copia exata da gravacao. Usa gabinete interno, sem IR externo.",
+  "params": {
+    "type": 1,
+    "gain": 3,
+    "tone": 9,
+    "reverb": 4,
+    "feedback": 12,
+    "volume": 104,
+    "time": 14,
+    "mix": 16,
+    "modulation": 4,
+    "cabinet": 2,
+    "irSection": 0,
+    "delaySection": 0,
+    "toneSection": 1
+  },
+  "exportedAt": "2026-12-18T00:00:00+00:00"
+}

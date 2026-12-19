@@ -1,0 +1,21 @@
+{
+  "format": "cuvave-preset-studio-preset-v1",
+  "name": "Led Zeppelin - Rock And Roll - Lead",
+  "notes": "Timbre clássico de rock com ganho médio e presença. Preset autoral inspirado no estilo; nao e preset oficial nem copia exata da gravacao. Usa gabinete interno, sem IR externo.",
+  "params": {
+    "type": 5,
+    "gain": 6,
+    "tone": 11,
+    "reverb": 3,
+    "feedback": 16,
+    "volume": 108,
+    "time": 10,
+    "mix": 15,
+    "modulation": 8,
+    "cabinet": 3,
+    "irSection": 0,
+    "delaySection": 1,
+    "toneSection": 1
+  },
+  "exportedAt": "2026-12-18T00:00:00+00:00"
+}

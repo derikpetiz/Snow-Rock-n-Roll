@@ -1,0 +1,21 @@
+{
+  "format": "cuvave-preset-studio-preset-v1",
+  "name": "Guns N Roses - Sweet Child O Mine - Lead",
+  "notes": "Lead de hard rock com médios destacados e delay curto. Preset autoral inspirado no estilo; nao e preset oficial nem copia exata da gravacao. Usa gabinete interno, sem IR externo.",
+  "params": {
+    "type": 7,
+    "gain": 6,
+    "tone": 10,
+    "reverb": 3,
+    "feedback": 22,
+    "volume": 108,
+    "time": 12,
+    "mix": 22,
+    "modulation": 8,
+    "cabinet": 4,
+    "irSection": 0,
+    "delaySection": 1,
+    "toneSection": 1
+  },
+  "exportedAt": "2026-12-18T00:00:00+00:00"
+}

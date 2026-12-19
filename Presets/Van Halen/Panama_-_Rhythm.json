@@ -1,0 +1,21 @@
+{
+  "format": "cuvave-preset-studio-preset-v1",
+  "name": "Van Halen - Panama - Rhythm",
+  "notes": "Ritmo de hard rock com médios e presença. Preset autoral inspirado no estilo; nao e preset oficial nem copia exata da gravacao. Usa gabinete interno, sem IR externo.",
+  "params": {
+    "type": 7,
+    "gain": 6,
+    "tone": 10,
+    "reverb": 2,
+    "feedback": 8,
+    "volume": 110,
+    "time": 7,
+    "mix": 8,
+    "modulation": 8,
+    "cabinet": 4,
+    "irSection": 0,
+    "delaySection": 0,
+    "toneSection": 1
+  },
+  "exportedAt": "2026-12-18T00:00:00+00:00"
+}

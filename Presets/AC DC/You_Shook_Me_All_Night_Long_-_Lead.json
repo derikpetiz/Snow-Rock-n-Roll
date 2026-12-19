@@ -1,0 +1,21 @@
+{
+  "format": "cuvave-preset-studio-preset-v1",
+  "name": "AC DC - You Shook Me All Night Long - Lead",
+  "notes": "Lead de rock clássico com médios e ambiência discreta. Preset autoral inspirado no estilo; nao e preset oficial nem copia exata da gravacao. Usa gabinete interno, sem IR externo.",
+  "params": {
+    "type": 5,
+    "gain": 6,
+    "tone": 11,
+    "reverb": 3,
+    "feedback": 18,
+    "volume": 108,
+    "time": 11,
+    "mix": 16,
+    "modulation": 8,
+    "cabinet": 3,
+    "irSection": 0,
+    "delaySection": 1,
+    "toneSection": 1
+  },
+  "exportedAt": "2026-12-18T00:00:00+00:00"
+}

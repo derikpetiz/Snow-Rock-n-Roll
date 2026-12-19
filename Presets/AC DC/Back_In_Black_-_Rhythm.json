@@ -1,0 +1,21 @@
+{
+  "format": "cuvave-preset-studio-preset-v1",
+  "name": "AC DC - Back In Black - Rhythm",
+  "notes": "Crunch clássico, dinâmico e sem excesso de ganho. Preset autoral inspirado no estilo; nao e preset oficial nem copia exata da gravacao. Usa gabinete interno, sem IR externo.",
+  "params": {
+    "type": 5,
+    "gain": 5,
+    "tone": 11,
+    "reverb": 1,
+    "feedback": 5,
+    "volume": 110,
+    "time": 5,
+    "mix": 6,
+    "modulation": 8,
+    "cabinet": 3,
+    "irSection": 0,
+    "delaySection": 0,
+    "toneSection": 1
+  },
+  "exportedAt": "2026-12-18T00:00:00+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "format": "cuvave-preset-studio-preset-v1",
+  "name": "Iron Maiden - Wasted Years - Clean Lead",
+  "notes": "Som mais limpo e brilhante para linhas melódicas. Preset autoral inspirado no estilo; nao e preset oficial nem copia exata da gravacao. Usa gabinete interno, sem IR externo.",
+  "params": {
+    "type": 3,
+    "gain": 4,
+    "tone": 11,
+    "reverb": 4,
+    "feedback": 20,
+    "volume": 106,
+    "time": 13,
+    "mix": 18,
+    "modulation": 8,
+    "cabinet": 4,
+    "irSection": 0,
+    "delaySection": 1,
+    "toneSection": 1
+  },
+  "exportedAt": "2026-12-18T00:00:00+00:00"
+}

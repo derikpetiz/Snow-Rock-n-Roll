@@ -1,0 +1,21 @@
+{
+  "format": "cuvave-preset-studio-preset-v1",
+  "name": "Guns N Roses - Paradise City - Solo",
+  "notes": "Solo com sustain, presença e ambiência moderada. Preset autoral inspirado no estilo; nao e preset oficial nem copia exata da gravacao. Usa gabinete interno, sem IR externo.",
+  "params": {
+    "type": 7,
+    "gain": 7,
+    "tone": 10,
+    "reverb": 4,
+    "feedback": 28,
+    "volume": 110,
+    "time": 15,
+    "mix": 24,
+    "modulation": 8,
+    "cabinet": 4,
+    "irSection": 0,
+    "delaySection": 1,
+    "toneSection": 1
+  },
+  "exportedAt": "2026-12-18T00:00:00+00:00"
+}

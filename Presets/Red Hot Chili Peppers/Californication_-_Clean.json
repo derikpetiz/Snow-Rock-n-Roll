@@ -1,0 +1,21 @@
+{
+  "format": "cuvave-preset-studio-preset-v1",
+  "name": "Red Hot Chili Peppers - Californication - Clean",
+  "notes": "Clean levemente saturado, brilhante e com delay discreto. Preset autoral inspirado no estilo; nao e preset oficial nem copia exata da gravacao. Usa gabinete interno, sem IR externo.",
+  "params": {
+    "type": 2,
+    "gain": 3,
+    "tone": 11,
+    "reverb": 3,
+    "feedback": 18,
+    "volume": 104,
+    "time": 13,
+    "mix": 16,
+    "modulation": 8,
+    "cabinet": 2,
+    "irSection": 0,
+    "delaySection": 1,
+    "toneSection": 1
+  },
+  "exportedAt": "2026-12-18T00:00:00+00:00"
+}

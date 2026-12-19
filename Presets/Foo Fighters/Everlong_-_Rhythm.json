@@ -1,0 +1,21 @@
+{
+  "format": "cuvave-preset-studio-preset-v1",
+  "name": "Foo Fighters - Everlong - Rhythm",
+  "notes": "Rock alternativo com distorção encorpada. Preset autoral inspirado no estilo; nao e preset oficial nem copia exata da gravacao. Usa gabinete interno, sem IR externo.",
+  "params": {
+    "type": 6,
+    "gain": 6,
+    "tone": 9,
+    "reverb": 2,
+    "feedback": 8,
+    "volume": 108,
+    "time": 6,
+    "mix": 8,
+    "modulation": 8,
+    "cabinet": 5,
+    "irSection": 0,
+    "delaySection": 0,
+    "toneSection": 1
+  },
+  "exportedAt": "2026-12-18T00:00:00+00:00"
+}

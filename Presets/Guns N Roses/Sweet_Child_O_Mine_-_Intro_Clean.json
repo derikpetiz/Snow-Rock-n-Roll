@@ -1,0 +1,21 @@
+{
+  "format": "cuvave-preset-studio-preset-v1",
+  "name": "Guns N Roses - Sweet Child O Mine - Intro Clean",
+  "notes": "Clean brilhante para introdução e arpejos, com ambiência discreta. Preset autoral inspirado no estilo; nao e preset oficial nem copia exata da gravacao. Usa gabinete interno, sem IR externo.",
+  "params": {
+    "type": 1,
+    "gain": 2,
+    "tone": 11,
+    "reverb": 4,
+    "feedback": 20,
+    "volume": 104,
+    "time": 15,
+    "mix": 18,
+    "modulation": 2,
+    "cabinet": 2,
+    "irSection": 0,
+    "delaySection": 1,
+    "toneSection": 1
+  },
+  "exportedAt": "2026-12-18T00:00:00+00:00"
+}
