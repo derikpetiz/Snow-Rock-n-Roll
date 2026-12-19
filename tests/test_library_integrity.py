@@ -1,10 +1,11 @@
 """Integrity checks for the published preset and amplifier catalogs."""
 import json
+import sys
 from pathlib import Path
 
-from cubebaby import protocol as P
-
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from cubebaby import protocol as P
 
 
 def test_top100_manifest_matches_all_preset_files():
