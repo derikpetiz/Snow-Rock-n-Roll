@@ -1,0 +1,19 @@
+BIBLIOTECA DE IRs — SNOW ROCK 'N' ROLL
+
+Esta pasta contém arquivos WAV de respostas de gabinete (cabinet impulse responses).
+Eles representam caixas/alto-falantes e microfones capturados, não modelos de amplificador.
+
+O aplicativo converte cada WAV para mono 48 kHz, 512 amostras e setor interno de 4096 bytes para a Cube Baby.
+
+Conteúdo e fontes:
+- Grebz – Impulse Responses: https://grebz.fr/simulator_impulses_eng.php
+  Capturas de Marshall 1960A/T75, Mesa 4x12, Mesa Rectifier, Vox AC30, Orange, Soldano e Fender Champ.
+- Jester Dyne – Brutal IR Pack: https://www.jester-dyne-productions.com/brutal-ir-pack/
+  Captura de Behringer BG412S modificado com Vintage 30, Rockdriver Junior e Eminence DV-77.
+  O autor informa que o pacote é gratuito inclusive para uso comercial.
+
+Observações:
+- O IR Fender Champ é uma alternativa clean/vintage; não é captura do Roland JC-120.
+- O IR Brutal 4x12 não é captura de gabinete Peavey 5150; é alternativa high-gain.
+- As recomendações são pontos de partida; a escolha final depende do ouvido e do preset.
+- Nomes de marcas/modelos são referências descritivas, sem afiliação ou endosso.

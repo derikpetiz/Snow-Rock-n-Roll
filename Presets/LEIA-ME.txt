@@ -1,0 +1,27 @@
+SNOW ROCK 'N' ROLL
+Biblioteca de presets para CUVAVE / M-VAVE Cube Baby
+
+CONTEÚDO
+- Top 100 editorial de músicas e partes de guitarra, com símbolo visual original por banda.
+- Biblioteca adicional preservada.
+- Bandas: Guns N' Roses, Metallica, Nirvana, Led Zeppelin, AC/DC, Black Sabbath,
+  Iron Maiden, Van Halen, Foo Fighters, Green Day, Red Hot Chili Peppers,
+  Linkin Park, Audioslave, The Rolling Stones e Aerosmith.
+
+COMO USAR
+1. Abra Músicas / Top 100.
+2. Selecione Top 100 Rock ou pesquise banda/música.
+3. Escolha a música/parte desejada.
+4. Escolha A, B ou C como destino.
+5. Clique em Preparar no slot escolhido.
+6. Confira os parâmetros na aba Pedal.
+7. Só então clique em Gravar no pedal e confirme.
+
+IMPORTANTE
+- A/B/C são exclusivamente os três presets de música/solo.
+- IR 1–8 são exclusivamente respostas de gabinete WAV.
+- O preset pode selecionar qual IR já carregada será usada; não instala nem sobrescreve IR.
+- Os presets são criações autorais de partida, não presets oficiais nem reproduções exatas.
+- Os símbolos são identificadores visuais originais, não logotipos oficiais.
+- Ajuste os timbres ao instrumento, amplificador, fones e preferência do músico.
+- Faça backup e use volume baixo ao testar.

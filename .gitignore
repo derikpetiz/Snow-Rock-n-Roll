@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+
+# Build artifacts
+build/
+dist/
+*.spec
+*.log
+
+# Local configuration and secrets
+.env
+.env.*
+*.pem
+*.key
+secrets/
+credentials/
+
+# User data and device backups
+Backups/
+Logs/
+UserData/
+IRs/
+*.bin
+
+# Local-only media not cleared for redistribution
+AmpCatalog/Imagens/*
+!AmpCatalog/Imagens/.gitkeep
+IRLibrary/*.wav
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

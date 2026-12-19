@@ -1,0 +1,824 @@
+{
+  "title": "Top 100 Rock",
+  "description": "Seleção editorial de 100 músicas e partes de guitarra de hard rock, classic rock, metal e grunge; presets autorais de partida.",
+  "count": 100,
+  "bands": [
+    "AC/DC",
+    "Aerosmith",
+    "Audioslave",
+    "Black Sabbath",
+    "Foo Fighters",
+    "Green Day",
+    "Guns N' Roses",
+    "Iron Maiden",
+    "Led Zeppelin",
+    "Linkin Park",
+    "Metallica",
+    "Nirvana",
+    "Red Hot Chili Peppers",
+    "The Rolling Stones",
+    "Van Halen"
+  ],
+  "items": [
+    {
+      "rank": 1,
+      "band": "Guns N' Roses",
+      "symbol": "🌹",
+      "song": "Sweet Child O' Mine",
+      "part": "Intro Clean",
+      "file": "001_guns_n_roses_sweet_child_o_mine_intro_clean.json"
+    },
+    {
+      "rank": 2,
+      "band": "Guns N' Roses",
+      "symbol": "🌹",
+      "song": "Sweet Child O' Mine",
+      "part": "Solo",
+      "file": "002_guns_n_roses_sweet_child_o_mine_solo.json"
+    },
+    {
+      "rank": 3,
+      "band": "Guns N' Roses",
+      "symbol": "🌹",
+      "song": "Welcome to the Jungle",
+      "part": "Riff",
+      "file": "003_guns_n_roses_welcome_to_the_jungle_riff.json"
+    },
+    {
+      "rank": 4,
+      "band": "Guns N' Roses",
+      "symbol": "🌹",
+      "song": "Paradise City",
+      "part": "Solo",
+      "file": "004_guns_n_roses_paradise_city_solo.json"
+    },
+    {
+      "rank": 5,
+      "band": "Guns N' Roses",
+      "symbol": "🌹",
+      "song": "November Rain",
+      "part": "Solo",
+      "file": "005_guns_n_roses_november_rain_solo.json"
+    },
+    {
+      "rank": 6,
+      "band": "Guns N' Roses",
+      "symbol": "🌹",
+      "song": "Nightrain",
+      "part": "Rhythm",
+      "file": "006_guns_n_roses_nightrain_rhythm.json"
+    },
+    {
+      "rank": 7,
+      "band": "Guns N' Roses",
+      "symbol": "🌹",
+      "song": "Mr. Brownstone",
+      "part": "Riff",
+      "file": "007_guns_n_roses_mr_brownstone_riff.json"
+    },
+    {
+      "rank": 8,
+      "band": "Guns N' Roses",
+      "symbol": "🌹",
+      "song": "You Could Be Mine",
+      "part": "Rhythm",
+      "file": "008_guns_n_roses_you_could_be_mine_rhythm.json"
+    },
+    {
+      "rank": 9,
+      "band": "Guns N' Roses",
+      "symbol": "🌹",
+      "song": "Don't Cry",
+      "part": "Lead",
+      "file": "009_guns_n_roses_don_t_cry_lead.json"
+    },
+    {
+      "rank": 10,
+      "band": "Guns N' Roses",
+      "symbol": "🌹",
+      "song": "Knockin' on Heaven's Door",
+      "part": "Lead",
+      "file": "010_guns_n_roses_knockin_on_heaven_s_door_lead.json"
+    },
+    {
+      "rank": 11,
+      "band": "Metallica",
+      "symbol": "☠",
+      "song": "Enter Sandman",
+      "part": "Main Riff",
+      "file": "011_metallica_enter_sandman_main_riff.json"
+    },
+    {
+      "rank": 12,
+      "band": "Metallica",
+      "symbol": "☠",
+      "song": "Master of Puppets",
+      "part": "Rhythm",
+      "file": "012_metallica_master_of_puppets_rhythm.json"
+    },
+    {
+      "rank": 13,
+      "band": "Metallica",
+      "symbol": "☠",
+      "song": "Nothing Else Matters",
+      "part": "Clean",
+      "file": "013_metallica_nothing_else_matters_clean.json"
+    },
+    {
+      "rank": 14,
+      "band": "Metallica",
+      "symbol": "☠",
+      "song": "The Unforgiven",
+      "part": "Lead",
+      "file": "014_metallica_the_unforgiven_lead.json"
+    },
+    {
+      "rank": 15,
+      "band": "Metallica",
+      "symbol": "☠",
+      "song": "One",
+      "part": "Clean Intro",
+      "file": "015_metallica_one_clean_intro.json"
+    },
+    {
+      "rank": 16,
+      "band": "Metallica",
+      "symbol": "☠",
+      "song": "One",
+      "part": "Heavy Rhythm",
+      "file": "016_metallica_one_heavy_rhythm.json"
+    },
+    {
+      "rank": 17,
+      "band": "Metallica",
+      "symbol": "☠",
+      "song": "Fade to Black",
+      "part": "Clean Intro",
+      "file": "017_metallica_fade_to_black_clean_intro.json"
+    },
+    {
+      "rank": 18,
+      "band": "Metallica",
+      "symbol": "☠",
+      "song": "Fade to Black",
+      "part": "Solo",
+      "file": "018_metallica_fade_to_black_solo.json"
+    },
+    {
+      "rank": 19,
+      "band": "Metallica",
+      "symbol": "☠",
+      "song": "Seek & Destroy",
+      "part": "Riff",
+      "file": "019_metallica_seek_destroy_riff.json"
+    },
+    {
+      "rank": 20,
+      "band": "Metallica",
+      "symbol": "☠",
+      "song": "For Whom the Bell Tolls",
+      "part": "Riff",
+      "file": "020_metallica_for_whom_the_bell_tolls_riff.json"
+    },
+    {
+      "rank": 21,
+      "band": "Nirvana",
+      "symbol": "☻",
+      "song": "Smells Like Teen Spirit",
+      "part": "Main Riff",
+      "file": "021_nirvana_smells_like_teen_spirit_main_riff.json"
+    },
+    {
+      "rank": 22,
+      "band": "Nirvana",
+      "symbol": "☻",
+      "song": "Come As You Are",
+      "part": "Chorus",
+      "file": "022_nirvana_come_as_you_are_chorus.json"
+    },
+    {
+      "rank": 23,
+      "band": "Nirvana",
+      "symbol": "☻",
+      "song": "Lithium",
+      "part": "Heavy",
+      "file": "023_nirvana_lithium_heavy.json"
+    },
+    {
+      "rank": 24,
+      "band": "Nirvana",
+      "symbol": "☻",
+      "song": "Heart-Shaped Box",
+      "part": "Riff",
+      "file": "024_nirvana_heart_shaped_box_riff.json"
+    },
+    {
+      "rank": 25,
+      "band": "Nirvana",
+      "symbol": "☻",
+      "song": "In Bloom",
+      "part": "Riff",
+      "file": "025_nirvana_in_bloom_riff.json"
+    },
+    {
+      "rank": 26,
+      "band": "Nirvana",
+      "symbol": "☻",
+      "song": "About a Girl",
+      "part": "Clean",
+      "file": "026_nirvana_about_a_girl_clean.json"
+    },
+    {
+      "rank": 27,
+      "band": "Nirvana",
+      "symbol": "☻",
+      "song": "Breed",
+      "part": "Rhythm",
+      "file": "027_nirvana_breed_rhythm.json"
+    },
+    {
+      "rank": 28,
+      "band": "Nirvana",
+      "symbol": "☻",
+      "song": "Drain You",
+      "part": "Rhythm",
+      "file": "028_nirvana_drain_you_rhythm.json"
+    },
+    {
+      "rank": 29,
+      "band": "Nirvana",
+      "symbol": "☻",
+      "song": "All Apologies",
+      "part": "Clean",
+      "file": "029_nirvana_all_apologies_clean.json"
+    },
+    {
+      "rank": 30,
+      "band": "Nirvana",
+      "symbol": "☻",
+      "song": "Where Did You Sleep Last Night",
+      "part": "Lead",
+      "file": "030_nirvana_where_did_you_sleep_last_night_lead.json"
+    },
+    {
+      "rank": 31,
+      "band": "Led Zeppelin",
+      "symbol": "🪶",
+      "song": "Stairway to Heaven",
+      "part": "Clean Intro",
+      "file": "031_led_zeppelin_stairway_to_heaven_clean_intro.json"
+    },
+    {
+      "rank": 32,
+      "band": "Led Zeppelin",
+      "symbol": "🪶",
+      "song": "Stairway to Heaven",
+      "part": "Solo",
+      "file": "032_led_zeppelin_stairway_to_heaven_solo.json"
+    },
+    {
+      "rank": 33,
+      "band": "Led Zeppelin",
+      "symbol": "🪶",
+      "song": "Whole Lotta Love",
+      "part": "Riff",
+      "file": "033_led_zeppelin_whole_lotta_love_riff.json"
+    },
+    {
+      "rank": 34,
+      "band": "Led Zeppelin",
+      "symbol": "🪶",
+      "song": "Black Dog",
+      "part": "Riff",
+      "file": "034_led_zeppelin_black_dog_riff.json"
+    },
+    {
+      "rank": 35,
+      "band": "Led Zeppelin",
+      "symbol": "🪶",
+      "song": "Rock and Roll",
+      "part": "Lead",
+      "file": "035_led_zeppelin_rock_and_roll_lead.json"
+    },
+    {
+      "rank": 36,
+      "band": "Led Zeppelin",
+      "symbol": "🪶",
+      "song": "Kashmir",
+      "part": "Rhythm",
+      "file": "036_led_zeppelin_kashmir_rhythm.json"
+    },
+    {
+      "rank": 37,
+      "band": "Led Zeppelin",
+      "symbol": "🪶",
+      "song": "Immigrant Song",
+      "part": "Riff",
+      "file": "037_led_zeppelin_immigrant_song_riff.json"
+    },
+    {
+      "rank": 38,
+      "band": "Led Zeppelin",
+      "symbol": "🪶",
+      "song": "Since I've Been Loving You",
+      "part": "Lead",
+      "file": "038_led_zeppelin_since_i_ve_been_loving_you_lead.json"
+    },
+    {
+      "rank": 39,
+      "band": "Led Zeppelin",
+      "symbol": "🪶",
+      "song": "Heartbreaker",
+      "part": "Solo",
+      "file": "039_led_zeppelin_heartbreaker_solo.json"
+    },
+    {
+      "rank": 40,
+      "band": "Led Zeppelin",
+      "symbol": "🪶",
+      "song": "Communication Breakdown",
+      "part": "Riff",
+      "file": "040_led_zeppelin_communication_breakdown_riff.json"
+    },
+    {
+      "rank": 41,
+      "band": "AC/DC",
+      "symbol": "⚡",
+      "song": "Back in Black",
+      "part": "Main Riff",
+      "file": "041_ac_dc_back_in_black_main_riff.json"
+    },
+    {
+      "rank": 42,
+      "band": "AC/DC",
+      "symbol": "⚡",
+      "song": "Highway to Hell",
+      "part": "Rhythm",
+      "file": "042_ac_dc_highway_to_hell_rhythm.json"
+    },
+    {
+      "rank": 43,
+      "band": "AC/DC",
+      "symbol": "⚡",
+      "song": "You Shook Me All Night Long",
+      "part": "Lead",
+      "file": "043_ac_dc_you_shook_me_all_night_long_lead.json"
+    },
+    {
+      "rank": 44,
+      "band": "AC/DC",
+      "symbol": "⚡",
+      "song": "Thunderstruck",
+      "part": "Intro",
+      "file": "044_ac_dc_thunderstruck_intro.json"
+    },
+    {
+      "rank": 45,
+      "band": "AC/DC",
+      "symbol": "⚡",
+      "song": "T.N.T.",
+      "part": "Riff",
+      "file": "045_ac_dc_t_n_t_riff.json"
+    },
+    {
+      "rank": 46,
+      "band": "AC/DC",
+      "symbol": "⚡",
+      "song": "Shoot to Thrill",
+      "part": "Rhythm",
+      "file": "046_ac_dc_shoot_to_thrill_rhythm.json"
+    },
+    {
+      "rank": 47,
+      "band": "AC/DC",
+      "symbol": "⚡",
+      "song": "Hells Bells",
+      "part": "Intro",
+      "file": "047_ac_dc_hells_bells_intro.json"
+    },
+    {
+      "rank": 48,
+      "band": "AC/DC",
+      "symbol": "⚡",
+      "song": "Dirty Deeds Done Dirt Cheap",
+      "part": "Riff",
+      "file": "048_ac_dc_dirty_deeds_done_dirt_cheap_riff.json"
+    },
+    {
+      "rank": 49,
+      "band": "AC/DC",
+      "symbol": "⚡",
+      "song": "Whole Lotta Rosie",
+      "part": "Lead",
+      "file": "049_ac_dc_whole_lotta_rosie_lead.json"
+    },
+    {
+      "rank": 50,
+      "band": "AC/DC",
+      "symbol": "⚡",
+      "song": "Let There Be Rock",
+      "part": "Solo",
+      "file": "050_ac_dc_let_there_be_rock_solo.json"
+    },
+    {
+      "rank": 51,
+      "band": "Black Sabbath",
+      "symbol": "♟",
+      "song": "Paranoid",
+      "part": "Riff",
+      "file": "051_black_sabbath_paranoid_riff.json"
+    },
+    {
+      "rank": 52,
+      "band": "Black Sabbath",
+      "symbol": "♟",
+      "song": "Iron Man",
+      "part": "Heavy",
+      "file": "052_black_sabbath_iron_man_heavy.json"
+    },
+    {
+      "rank": 53,
+      "band": "Black Sabbath",
+      "symbol": "♟",
+      "song": "War Pigs",
+      "part": "Riff",
+      "file": "053_black_sabbath_war_pigs_riff.json"
+    },
+    {
+      "rank": 54,
+      "band": "Black Sabbath",
+      "symbol": "♟",
+      "song": "N.I.B.",
+      "part": "Lead",
+      "file": "054_black_sabbath_n_i_b_lead.json"
+    },
+    {
+      "rank": 55,
+      "band": "Black Sabbath",
+      "symbol": "♟",
+      "song": "Children of the Grave",
+      "part": "Riff",
+      "file": "055_black_sabbath_children_of_the_grave_riff.json"
+    },
+    {
+      "rank": 56,
+      "band": "Black Sabbath",
+      "symbol": "♟",
+      "song": "Sabbath Bloody Sabbath",
+      "part": "Rhythm",
+      "file": "056_black_sabbath_sabbath_bloody_sabbath_rhythm.json"
+    },
+    {
+      "rank": 57,
+      "band": "Black Sabbath",
+      "symbol": "♟",
+      "song": "Heaven and Hell",
+      "part": "Lead",
+      "file": "057_black_sabbath_heaven_and_hell_lead.json"
+    },
+    {
+      "rank": 58,
+      "band": "Black Sabbath",
+      "symbol": "♟",
+      "song": "Fairies Wear Boots",
+      "part": "Riff",
+      "file": "058_black_sabbath_fairies_wear_boots_riff.json"
+    },
+    {
+      "rank": 59,
+      "band": "Iron Maiden",
+      "symbol": "⚔",
+      "song": "The Trooper",
+      "part": "Rhythm",
+      "file": "059_iron_maiden_the_trooper_rhythm.json"
+    },
+    {
+      "rank": 60,
+      "band": "Iron Maiden",
+      "symbol": "⚔",
+      "song": "Fear of the Dark",
+      "part": "Lead",
+      "file": "060_iron_maiden_fear_of_the_dark_lead.json"
+    },
+    {
+      "rank": 61,
+      "band": "Iron Maiden",
+      "symbol": "⚔",
+      "song": "Run to the Hills",
+      "part": "Riff",
+      "file": "061_iron_maiden_run_to_the_hills_riff.json"
+    },
+    {
+      "rank": 62,
+      "band": "Iron Maiden",
+      "symbol": "⚔",
+      "song": "Wasted Years",
+      "part": "Lead",
+      "file": "062_iron_maiden_wasted_years_lead.json"
+    },
+    {
+      "rank": 63,
+      "band": "Iron Maiden",
+      "symbol": "⚔",
+      "song": "Aces High",
+      "part": "Rhythm",
+      "file": "063_iron_maiden_aces_high_rhythm.json"
+    },
+    {
+      "rank": 64,
+      "band": "Iron Maiden",
+      "symbol": "⚔",
+      "song": "The Number of the Beast",
+      "part": "Riff",
+      "file": "064_iron_maiden_the_number_of_the_beast_riff.json"
+    },
+    {
+      "rank": 65,
+      "band": "Iron Maiden",
+      "symbol": "⚔",
+      "song": "2 Minutes to Midnight",
+      "part": "Lead",
+      "file": "065_iron_maiden_2_minutes_to_midnight_lead.json"
+    },
+    {
+      "rank": 66,
+      "band": "Iron Maiden",
+      "symbol": "⚔",
+      "song": "Hallowed Be Thy Name",
+      "part": "Lead",
+      "file": "066_iron_maiden_hallowed_be_thy_name_lead.json"
+    },
+    {
+      "rank": 67,
+      "band": "Van Halen",
+      "symbol": "〰",
+      "song": "Eruption",
+      "part": "Lead",
+      "file": "067_van_halen_eruption_lead.json"
+    },
+    {
+      "rank": 68,
+      "band": "Van Halen",
+      "symbol": "〰",
+      "song": "Ain't Talkin' 'Bout Love",
+      "part": "Crunch",
+      "file": "068_van_halen_ain_t_talkin_bout_love_crunch.json"
+    },
+    {
+      "rank": 69,
+      "band": "Van Halen",
+      "symbol": "〰",
+      "song": "Panama",
+      "part": "Rhythm",
+      "file": "069_van_halen_panama_rhythm.json"
+    },
+    {
+      "rank": 70,
+      "band": "Van Halen",
+      "symbol": "〰",
+      "song": "Jump",
+      "part": "Lead",
+      "file": "070_van_halen_jump_lead.json"
+    },
+    {
+      "rank": 71,
+      "band": "Van Halen",
+      "symbol": "〰",
+      "song": "Hot for Teacher",
+      "part": "Riff",
+      "file": "071_van_halen_hot_for_teacher_riff.json"
+    },
+    {
+      "rank": 72,
+      "band": "Van Halen",
+      "symbol": "〰",
+      "song": "Runnin' with the Devil",
+      "part": "Riff",
+      "file": "072_van_halen_runnin_with_the_devil_riff.json"
+    },
+    {
+      "rank": 73,
+      "band": "Van Halen",
+      "symbol": "〰",
+      "song": "Unchained",
+      "part": "Rhythm",
+      "file": "073_van_halen_unchained_rhythm.json"
+    },
+    {
+      "rank": 74,
+      "band": "Van Halen",
+      "symbol": "〰",
+      "song": "You Really Got Me",
+      "part": "Lead",
+      "file": "074_van_halen_you_really_got_me_lead.json"
+    },
+    {
+      "rank": 75,
+      "band": "Foo Fighters",
+      "symbol": "✦",
+      "song": "Everlong",
+      "part": "Rhythm",
+      "file": "075_foo_fighters_everlong_rhythm.json"
+    },
+    {
+      "rank": 76,
+      "band": "Foo Fighters",
+      "symbol": "✦",
+      "song": "The Pretender",
+      "part": "Heavy",
+      "file": "076_foo_fighters_the_pretender_heavy.json"
+    },
+    {
+      "rank": 77,
+      "band": "Foo Fighters",
+      "symbol": "✦",
+      "song": "Learn to Fly",
+      "part": "Clean",
+      "file": "077_foo_fighters_learn_to_fly_clean.json"
+    },
+    {
+      "rank": 78,
+      "band": "Foo Fighters",
+      "symbol": "✦",
+      "song": "Monkey Wrench",
+      "part": "Riff",
+      "file": "078_foo_fighters_monkey_wrench_riff.json"
+    },
+    {
+      "rank": 79,
+      "band": "Foo Fighters",
+      "symbol": "✦",
+      "song": "Best of You",
+      "part": "Lead",
+      "file": "079_foo_fighters_best_of_you_lead.json"
+    },
+    {
+      "rank": 80,
+      "band": "Green Day",
+      "symbol": "✚",
+      "song": "Basket Case",
+      "part": "Rhythm",
+      "file": "080_green_day_basket_case_rhythm.json"
+    },
+    {
+      "rank": 81,
+      "band": "Green Day",
+      "symbol": "✚",
+      "song": "American Idiot",
+      "part": "Riff",
+      "file": "081_green_day_american_idiot_riff.json"
+    },
+    {
+      "rank": 82,
+      "band": "Green Day",
+      "symbol": "✚",
+      "song": "Boulevard of Broken Dreams",
+      "part": "Clean",
+      "file": "082_green_day_boulevard_of_broken_dreams_clean.json"
+    },
+    {
+      "rank": 83,
+      "band": "Green Day",
+      "symbol": "✚",
+      "song": "Holiday",
+      "part": "Rhythm",
+      "file": "083_green_day_holiday_rhythm.json"
+    },
+    {
+      "rank": 84,
+      "band": "Red Hot Chili Peppers",
+      "symbol": "♨",
+      "song": "Californication",
+      "part": "Clean",
+      "file": "084_red_hot_chili_peppers_californication_clean.json"
+    },
+    {
+      "rank": 85,
+      "band": "Red Hot Chili Peppers",
+      "symbol": "♨",
+      "song": "Can't Stop",
+      "part": "Clean Funk",
+      "file": "085_red_hot_chili_peppers_can_t_stop_clean_funk.json"
+    },
+    {
+      "rank": 86,
+      "band": "Red Hot Chili Peppers",
+      "symbol": "♨",
+      "song": "Give It Away",
+      "part": "Riff",
+      "file": "086_red_hot_chili_peppers_give_it_away_riff.json"
+    },
+    {
+      "rank": 87,
+      "band": "Red Hot Chili Peppers",
+      "symbol": "♨",
+      "song": "Dani California",
+      "part": "Lead",
+      "file": "087_red_hot_chili_peppers_dani_california_lead.json"
+    },
+    {
+      "rank": 88,
+      "band": "Linkin Park",
+      "symbol": "◈",
+      "song": "Numb",
+      "part": "Rhythm",
+      "file": "088_linkin_park_numb_rhythm.json"
+    },
+    {
+      "rank": 89,
+      "band": "Linkin Park",
+      "symbol": "◈",
+      "song": "In the End",
+      "part": "Rhythm",
+      "file": "089_linkin_park_in_the_end_rhythm.json"
+    },
+    {
+      "rank": 90,
+      "band": "Linkin Park",
+      "symbol": "◈",
+      "song": "Faint",
+      "part": "Heavy",
+      "file": "090_linkin_park_faint_heavy.json"
+    },
+    {
+      "rank": 91,
+      "band": "Linkin Park",
+      "symbol": "◈",
+      "song": "What I've Done",
+      "part": "Lead",
+      "file": "091_linkin_park_what_i_ve_done_lead.json"
+    },
+    {
+      "rank": 92,
+      "band": "Audioslave",
+      "symbol": "◉",
+      "song": "Like a Stone",
+      "part": "Clean",
+      "file": "092_audioslave_like_a_stone_clean.json"
+    },
+    {
+      "rank": 93,
+      "band": "Audioslave",
+      "symbol": "◉",
+      "song": "Cochise",
+      "part": "Riff",
+      "file": "093_audioslave_cochise_riff.json"
+    },
+    {
+      "rank": 94,
+      "band": "Audioslave",
+      "symbol": "◉",
+      "song": "Show Me How to Live",
+      "part": "Rhythm",
+      "file": "094_audioslave_show_me_how_to_live_rhythm.json"
+    },
+    {
+      "rank": 95,
+      "band": "The Rolling Stones",
+      "symbol": "🎸",
+      "song": "Satisfaction",
+      "part": "Riff",
+      "file": "095_the_rolling_stones_satisfaction_riff.json"
+    },
+    {
+      "rank": 96,
+      "band": "The Rolling Stones",
+      "symbol": "🎸",
+      "song": "Paint It Black",
+      "part": "Riff",
+      "file": "096_the_rolling_stones_paint_it_black_riff.json"
+    },
+    {
+      "rank": 97,
+      "band": "Aerosmith",
+      "symbol": "🎤",
+      "song": "Dream On",
+      "part": "Lead",
+      "file": "097_aerosmith_dream_on_lead.json"
+    },
+    {
+      "rank": 98,
+      "band": "Aerosmith",
+      "symbol": "🎤",
+      "song": "Walk This Way",
+      "part": "Riff",
+      "file": "098_aerosmith_walk_this_way_riff.json"
+    },
+    {
+      "rank": 99,
+      "band": "Aerosmith",
+      "symbol": "🎤",
+      "song": "Sweet Emotion",
+      "part": "Riff",
+      "file": "099_aerosmith_sweet_emotion_riff.json"
+    },
+    {
+      "rank": 100,
+      "band": "Aerosmith",
+      "symbol": "🎤",
+      "song": "Back in the Saddle",
+      "part": "Rhythm",
+      "file": "100_aerosmith_back_in_the_saddle_rhythm.json"
+    }
+  ]
+}

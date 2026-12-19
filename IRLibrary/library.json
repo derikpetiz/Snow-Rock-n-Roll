@@ -1,0 +1,74 @@
+[
+  {
+    "file": "marshall_1960a_t75.wav",
+    "name": "Marshall 1960A 4x12 · Celestion T75 · Shure SM57",
+    "recommended_for": "Marshall 1959 Plexi, JCM800 2203 e Silver Jubilee",
+    "note": "Captura real de gabinete Marshall 1960A com T75 e SM57.",
+    "source": "Grebz – Impulse Responses / free cabinet IR collection",
+    "sample_rate": 44100,
+    "channels": 1
+  },
+  {
+    "file": "mesa_mark_4x12.wav",
+    "name": "Mesa 4x12 · D57 on-axis / near",
+    "recommended_for": "Mesa/Boogie Mark IIC+",
+    "note": "Captura de gabinete Mesa 4x12; microfone D57, posição on-axis próxima.",
+    "source": "Grebz – Impulse Responses / free cabinet IR collection",
+    "sample_rate": 48000,
+    "channels": 2
+  },
+  {
+    "file": "mesa_rectifier_4x12.wav",
+    "name": "Mesa Rectifier 4x12 · SM57",
+    "recommended_for": "Mesa/Boogie Dual Rectifier Roadster",
+    "note": "Captura identificada como Rectifier com SM57.",
+    "source": "Grebz – Impulse Responses / free cabinet IR collection",
+    "sample_rate": 44100,
+    "channels": 1
+  },
+  {
+    "file": "vox_ac30_bright.wav",
+    "name": "Vox AC30 · canal Bright · SM57",
+    "recommended_for": "Vox AC30 Top Boost",
+    "note": "Captura do canal Bright de um Vox AC30 com SM57.",
+    "source": "Grebz – Impulse Responses / free cabinet IR collection",
+    "sample_rate": 44100,
+    "channels": 1
+  },
+  {
+    "file": "orange_4x12.wav",
+    "name": "Orange Custom 4x12 · SM57",
+    "recommended_for": "Alternativa para Orange / hard rock",
+    "note": "Captura de gabinete Orange Custom 4x12 com SM57.",
+    "source": "Grebz – Impulse Responses / free cabinet IR collection",
+    "sample_rate": 44100,
+    "channels": 1
+  },
+  {
+    "file": "soldano_412b.wav",
+    "name": "Soldano 412B · SM58 center close",
+    "recommended_for": "Soldano SLO-100 / high gain",
+    "note": "Captura do gabinete Soldano 412B com SM58.",
+    "source": "Grebz – Impulse Responses / free cabinet IR collection",
+    "sample_rate": 44100,
+    "channels": 1
+  },
+  {
+    "file": "fender_champ_clean.wav",
+    "name": "Fender Champ · 1x8 · SM57 on-axis",
+    "recommended_for": "Clean vintage / alternativa experimental para Roland JC-120",
+    "note": "Captura Fender Champ; NÃO é uma captura de Roland JC-120.",
+    "source": "Grebz – Impulse Responses / free cabinet IR collection",
+    "sample_rate": 44100,
+    "channels": 1
+  },
+  {
+    "file": "brutal_4x12_v30.wav",
+    "name": "Brutal 4x12 · high-gain capture",
+    "recommended_for": "Peavey 5150; alternativa high-gain para Mesa Rectifier",
+    "note": "Captura de Behringer BG412S modificado com Vintage 30, Rockdriver Junior e Eminence DV-77; não é uma caixa Peavey 5150.",
+    "source": "Jester Dyne – Brutal IR Pack (free for commercial use)",
+    "sample_rate": 48000,
+    "channels": 1
+  }
+]
