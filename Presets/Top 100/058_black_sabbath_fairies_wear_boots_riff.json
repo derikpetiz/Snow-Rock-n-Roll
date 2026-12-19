@@ -1,0 +1,20 @@
+{
+  "format": "cuvave-preset-studio-preset-v1",
+  "name": "TOP 058  ♟ Black Sabbath — Fairies Wear Boots · Riff",
+  "notes": "Preset autoral de partida inspirado no caráter geral de Black Sabbath em 'Fairies Wear Boots' (Riff). Não é preset oficial nem reprodução exata da gravação. Ajuste ao equipamento, volume e preferência do músico.",
+  "params": {
+    "type": 8,
+    "gain": 7,
+    "tone": 10,
+    "reverb": 1,
+    "feedback": 14,
+    "volume": 97,
+    "time": 7,
+    "mix": 5,
+    "modulation": 8,
+    "cabinet": 4,
+    "irSection": 1,
+    "delaySection": 0,
+    "toneSection": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format": "cuvave-preset-studio-preset-v1",
+  "name": "TOP 026  ☻ Nirvana — About a Girl · Clean",
+  "notes": "Preset autoral de partida inspirado no caráter geral de Nirvana em 'About a Girl' (Clean). Não é preset oficial nem reprodução exata da gravação. Ajuste ao equipamento, volume e preferência do músico.",
+  "params": {
+    "type": 0,
+    "gain": 3,
+    "tone": 11,
+    "reverb": 5,
+    "feedback": 16,
+    "volume": 102,
+    "time": 8,
+    "mix": 12,
+    "modulation": 8,
+    "cabinet": 6,
+    "irSection": 1,
+    "delaySection": 0,
+    "toneSection": 1
+  }
+}

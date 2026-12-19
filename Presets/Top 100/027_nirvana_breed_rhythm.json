@@ -1,0 +1,20 @@
+{
+  "format": "cuvave-preset-studio-preset-v1",
+  "name": "TOP 027  ☻ Nirvana — Breed · Rhythm",
+  "notes": "Preset autoral de partida inspirado no caráter geral de Nirvana em 'Breed' (Rhythm). Não é preset oficial nem reprodução exata da gravação. Ajuste ao equipamento, volume e preferência do músico.",
+  "params": {
+    "type": 6,
+    "gain": 6,
+    "tone": 8,
+    "reverb": 3,
+    "feedback": 14,
+    "volume": 103,
+    "time": 8,
+    "mix": 5,
+    "modulation": 8,
+    "cabinet": 1,
+    "irSection": 1,
+    "delaySection": 0,
+    "toneSection": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format": "cuvave-preset-studio-preset-v1",
+  "name": "TOP 011  ☠ Metallica — Enter Sandman · Main Riff",
+  "notes": "Preset autoral de partida inspirado no caráter geral de Metallica em 'Enter Sandman' (Main Riff). Não é preset oficial nem reprodução exata da gravação. Ajuste ao equipamento, volume e preferência do músico.",
+  "params": {
+    "type": 8,
+    "gain": 7,
+    "tone": 8,
+    "reverb": 1,
+    "feedback": 14,
+    "volume": 99,
+    "time": 7,
+    "mix": 5,
+    "modulation": 8,
+    "cabinet": 4,
+    "irSection": 1,
+    "delaySection": 0,
+    "toneSection": 1
+  }
+}

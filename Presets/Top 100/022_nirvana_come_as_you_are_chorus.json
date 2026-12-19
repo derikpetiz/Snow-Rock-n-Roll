@@ -1,0 +1,20 @@
+{
+  "format": "cuvave-preset-studio-preset-v1",
+  "name": "TOP 022  ☻ Nirvana — Come As You Are · Chorus",
+  "notes": "Preset autoral de partida inspirado no caráter geral de Nirvana em 'Come As You Are' (Chorus). Não é preset oficial nem reprodução exata da gravação. Ajuste ao equipamento, volume e preferência do músico.",
+  "params": {
+    "type": 6,
+    "gain": 6,
+    "tone": 8,
+    "reverb": 3,
+    "feedback": 16,
+    "volume": 98,
+    "time": 8,
+    "mix": 6,
+    "modulation": 8,
+    "cabinet": 4,
+    "irSection": 1,
+    "delaySection": 0,
+    "toneSection": 1
+  }
+}

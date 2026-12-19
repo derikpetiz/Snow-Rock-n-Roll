@@ -1,0 +1,20 @@
+{
+  "format": "cuvave-preset-studio-preset-v1",
+  "name": "TOP 045  ⚡ AC/DC — T.N.T. · Riff",
+  "notes": "Preset autoral de partida inspirado no caráter geral de AC/DC em 'T.N.T.' (Riff). Não é preset oficial nem reprodução exata da gravação. Ajuste ao equipamento, volume e preferência do músico.",
+  "params": {
+    "type": 5,
+    "gain": 5,
+    "tone": 9,
+    "reverb": 2,
+    "feedback": 14,
+    "volume": 100,
+    "time": 9,
+    "mix": 5,
+    "modulation": 8,
+    "cabinet": 1,
+    "irSection": 1,
+    "delaySection": 0,
+    "toneSection": 1
+  }
+}

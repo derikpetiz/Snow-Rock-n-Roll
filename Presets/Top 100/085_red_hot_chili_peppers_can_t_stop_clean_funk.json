@@ -1,0 +1,20 @@
+{
+  "format": "cuvave-preset-studio-preset-v1",
+  "name": "TOP 085  ♨ Red Hot Chili Peppers — Can't Stop · Clean Funk",
+  "notes": "Preset autoral de partida inspirado no caráter geral de Red Hot Chili Peppers em 'Can't Stop' (Clean Funk). Não é preset oficial nem reprodução exata da gravação. Ajuste ao equipamento, volume e preferência do músico.",
+  "params": {
+    "type": 0,
+    "gain": 2,
+    "tone": 11,
+    "reverb": 2,
+    "feedback": 20,
+    "volume": 98,
+    "time": 10,
+    "mix": 12,
+    "modulation": 2,
+    "cabinet": 6,
+    "irSection": 1,
+    "delaySection": 0,
+    "toneSection": 1
+  }
+}

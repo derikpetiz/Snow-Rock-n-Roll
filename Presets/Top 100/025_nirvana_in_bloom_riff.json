@@ -1,0 +1,20 @@
+{
+  "format": "cuvave-preset-studio-preset-v1",
+  "name": "TOP 025  ☻ Nirvana — In Bloom · Riff",
+  "notes": "Preset autoral de partida inspirado no caráter geral de Nirvana em 'In Bloom' (Riff). Não é preset oficial nem reprodução exata da gravação. Ajuste ao equipamento, volume e preferência do músico.",
+  "params": {
+    "type": 6,
+    "gain": 6,
+    "tone": 6,
+    "reverb": 3,
+    "feedback": 14,
+    "volume": 101,
+    "time": 8,
+    "mix": 5,
+    "modulation": 8,
+    "cabinet": 1,
+    "irSection": 1,
+    "delaySection": 0,
+    "toneSection": 1
+  }
+}
