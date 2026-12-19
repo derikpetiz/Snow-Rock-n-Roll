@@ -14,7 +14,7 @@ def test_seven_bit_so_gera_bytes_validos_e_volta():
             data = bytes(random.randrange(256) for _ in range(n))
             encoded = P.encode_seven_bit(data)
             assert all(byte < 0x80 for byte in encoded)
-            assert P.decode_seven_bit(encoded).rstrip(b"\\0") == data.rstrip(b"\\0")
+            assert P.decode_seven_bit(encoded).rstrip(bytes([0])) == data.rstrip(bytes([0]))
 
 
 def test_round_trip_de_mensagens():
@@ -39,8 +39,8 @@ def test_endereco_dos_parametros():
 
 
 def test_ack_zero_significa_sucesso():
-    accepted = P.decode_message(P.encode_envelope(P.MSG_ACK, b"\\x00"))
-    rejected = P.decode_message(P.encode_envelope(P.MSG_ACK, b"\\x01"))
+    accepted = P.decode_message(P.encode_envelope(P.MSG_ACK, bytes([0])))
+    rejected = P.decode_message(P.encode_envelope(P.MSG_ACK, bytes([1])))
     assert accepted.kind == "ack" and accepted.accepted is True
     assert rejected.kind == "ack" and rejected.accepted is False
 
