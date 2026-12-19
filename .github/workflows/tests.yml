@@ -1,0 +1,31 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-tests:
+    name: Offline regression tests
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test protocol
+        run: python tests/test_protocol.py
+      - name: Test A/B/C simulated writes
+        run: python tests/test_client_write.py
+      - name: Test IR write safety
+        run: python tests/test_ir_write_safety.py
+      - name: Validate published catalogs
+        run: python tests/test_library_integrity.py
