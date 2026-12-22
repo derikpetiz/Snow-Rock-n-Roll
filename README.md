@@ -150,6 +150,8 @@ O GitHub Actions executa esses testes automaticamente em cada push para `main` e
 - Os fluxos de gravação fazem cópias de segurança antes de alterar a memória.
 - Testes automatizados e simulados não substituem validação em hardware real.
 - A gravação de IR deve ser considerada experimental até passar por validação controlada em diferentes unidades/firmwares.
+- **Na versão atual, a gravação física de IR está bloqueada por segurança.** O mapa de memória usado pelo gravador ainda não foi confirmado para o Cube Baby convencional (não AC); não tente contornar esse bloqueio alterando endereços manualmente.
+- A leitura/edição dos presets A/B/C permanece separada e disponível; o bloqueio se aplica somente à gravação de IR na memória flash.
 - **Não foi realizada gravação física no pedal durante a preparação desta publicação.**
 - O catálogo de amplificadores é uma referência de timbre, não uma expansão dos modelos DSP internos.
 - Os presets são configurações de partida autorais e editáveis; não são presets oficiais nem reproduções exatas de gravações comerciais.
