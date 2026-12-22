@@ -27,5 +27,7 @@ jobs:
         run: python tests/test_client_write.py
       - name: Test IR write safety
         run: python tests/test_ir_write_safety.py
+      - name: Test IR sector format
+        run: python tests/test_irfile.py
       - name: Validate published catalogs
         run: python tests/test_library_integrity.py
