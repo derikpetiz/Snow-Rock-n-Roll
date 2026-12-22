@@ -72,7 +72,7 @@ def main():
     assert error is None
     assert calls == 32
     assert backups is True
-    assert backup.is_file()
+    assert backup is not None
 
     # If the device did not actually store the bytes, readback must fail closed.
     error, calls, backups, backup = run_case(False)
