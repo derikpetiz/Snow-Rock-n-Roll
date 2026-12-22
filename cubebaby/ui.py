@@ -650,14 +650,14 @@ class AmplifierTab(QWidget):
         path = Path(entry.get("path") or (ir_library_dir() / filename))
         try:
             _samples, source_rate, channels = IR.decode_wav(path)
-            sector = IR.build_ir_sector(path)
+            sector_size = IR.SECTOR_SIZE
         except Exception as exc:  # noqa: BLE001
             QMessageBox.warning(self, "IR da biblioteca inválida", str(exc))
             return
         self.ir_file_path = path
         self.ir_file_label.setText(
             f"IR pronta: {entry.get('name', path.name)} • origem {source_rate:,} Hz / {channels} canal(is) • "
-            f"convertida para 48 kHz mono • 512 amostras • {len(sector):,} bytes. "
+            f"convertida para 48 kHz mono • 512 amostras • {sector_size:,} bytes. "
             f"{entry.get('note', '')}"
         )
         self.btn_ir_write.setEnabled(True)
@@ -803,11 +803,11 @@ class AmplifierTab(QWidget):
             return
         try:
             _samples, source_rate, channels = IR.decode_wav(path)
-            sector = IR.build_ir_sector(path)
+            sector_size = IR.SECTOR_SIZE
         except Exception as exc:
             QMessageBox.warning(self, "IR inválido", str(exc)); return
         self.ir_file_path = Path(path)
-        self.ir_file_label.setText(f"IR pronta: {self.ir_file_path.name} • origem {source_rate:,} Hz / {channels} canal(is) • convertida para 48 kHz mono • 512 amostras • {len(sector):,} bytes.")
+        self.ir_file_label.setText(f"IR pronta: {self.ir_file_path.name} • origem {source_rate:,} Hz / {channels} canal(is) • convertida para 48 kHz mono • 512 amostras • {sector_size:,} bytes.")
         self.btn_ir_write.setEnabled(True)
         self.win.status("IR preparada. Ainda não foi enviada ao pedal.")
 
@@ -829,7 +829,7 @@ class AmplifierTab(QWidget):
             return
         slot_index = int(self.ir_slot.currentData())
         try:
-            sector = IR.build_ir_sector(self.ir_file_path)
+            sector = IR.build_ir_sector(self.ir_file_path, slot_index=slot_index)
         except Exception as exc:
             QMessageBox.warning(self, "IR inválida", str(exc)); return
         answer = QMessageBox.question(
@@ -846,7 +846,7 @@ class AmplifierTab(QWidget):
                 self.win.status(f"IR não confirmada: {err}")
                 QMessageBox.warning(self, "Gravação não confirmada", str(err)); return
             self.win.status(f"IR {slot_index+1} gravada e conferida. Backup: {result}")
-            QMessageBox.information(self, "IR gravada", f"IR {slot_index+1} gravada e conferida por leitura.\n\nBackup anterior:\n{result}\n\nSelecione Cabinet {slot_index+1} no preset para ouvir.")
+            QMessageBox.information(self, "IR gravada", f"IR {slot_index+1} gravada e conferida por leitura.\n\nBackup anterior:\n{result}\n\nNo preset A/B/C, selecione Cabinet {slot_index+1}, marque IR ativa e grave o preset. A/B/C não são alterados pela instalação da IR.")
         self.win.runner.submit(lambda: pedal.write_ir_slot(slot_index, sector, progress=lambda value: self.win.runner.progress.emit(value)), done)
 
     def add_item(self) -> None:
