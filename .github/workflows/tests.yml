@@ -31,3 +31,5 @@ jobs:
         run: python tests/test_irfile.py
       - name: Validate published catalogs
         run: python tests/test_library_integrity.py
+      - name: Test live IR loading
+        run: python tests/test_live_ir.py
