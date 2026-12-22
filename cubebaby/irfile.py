@@ -74,11 +74,29 @@ def decode_wav(path: str | Path) -> tuple[list[float], int, int]:
     samples.extend([0.0] * (SAMPLE_COUNT-len(samples)))
     return samples, rate, channels
 
-def build_ir_sector(path: str | Path, volume: float = 0.5) -> bytes:
+def build_ir_sector(
+    path: str | Path,
+    volume: float = 0.5,
+    *,
+    slot_index: int = 7,
+) -> bytes:
+    """Build a 4096-byte ROM sector with the marker expected by its Cube Baby slot.
+
+    Factory slots 1–7 (indices 0–6) use the 0x01 presence marker. The final
+    upload slot (index 7) uses the zero marker. The default preserves the
+    upload-slot format for callers that do not specify a destination.
+    """
+    if not isinstance(slot_index, int) or not 0 <= slot_index <= 7:
+        raise ValueError("O slot IR deve estar entre 1 e 8.")
+    if not math.isfinite(float(volume)):
+        raise ValueError("O volume da IR precisa ser um número finito.")
+
     samples, _, _ = decode_wav(path)
     sector = bytearray(SECTOR_SIZE)
-    struct.pack_into("<4s f", sector, 0, b"\x00\x00\x00\x00", float(volume))
+    presence = b"\x00\x00\x00\x00" if slot_index == 7 else b"\x01\x00\x00\x00"
+    struct.pack_into("<4s f", sector, 0, presence, float(volume))
     for i, sample in enumerate(samples):
-        if not math.isfinite(sample): sample = 0.0
-        struct.pack_into("<f", sector, 8 + i*4, max(-1.0, min(1.0, sample)))
+        if not math.isfinite(sample):
+            sample = 0.0
+        struct.pack_into("<f", sector, 8 + i * 4, max(-1.0, min(1.0, sample)))
     return bytes(sector)

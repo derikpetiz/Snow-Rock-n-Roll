@@ -171,7 +171,7 @@ def decode_message(sysex: bytes) -> Message:
         n = min(16, len(c)) if end is None else end
         return Message("identity-response", env, name=c[:n].decode("ascii", "replace").rstrip())
     if env.message_type == MSG_ACK and len(c) == 1:
-        return Message("ack", env, accepted=c[0] == 0)
+        return Message("ack", env, accepted=c[0] != 0)
     if env.message_type in (MSG_MEM_WRITE, MSG_MEM_READ) and len(c) >= 8:
         mem, addr, length, data = c[0], _u32(c, 1), _u24(c, 5), c[8:]
         if env.message_type == MSG_MEM_WRITE:

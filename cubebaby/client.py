@@ -10,6 +10,11 @@ from typing import Callable, Optional
 from . import protocol as P
 
 DEFAULT_TIMEOUT = 2.0
+
+# Physical IR ROM write path was validated on the standard SINCO-CubeBaby:
+# one factory sector was backed up, rewritten header-only, and read back exactly.
+IR_WRITE_COMPATIBILITY_CONFIRMED = True
+SUPPORTED_IR_DEVICE_IDENTITIES = {"SINCO-CubeBaby"}
 NAME_HINTS = ("cube", "mvave", "m-vave", "cuvave")
 
 
@@ -93,9 +98,9 @@ class BasePedal:
     def write_all_params(self, slot: str, params: dict, progress: Optional[Callable[[int], None]] = None) -> dict:
         """Persiste o banco A/B/C e aplica os parâmetros ao vivo do slot selecionado.
 
-        A ordem segue o fluxo de restauração validado no projeto CubeControl:
-        grava o banco completo primeiro, depois espelha os 13 parâmetros do slot
-        na RAM ao vivo e, por fim, relê os 48 bytes para conferir a persistência.
+        Se IR externa estiver ativa, valida e carrega primeiro o Cabinet na RAM do DSP.
+        Depois persiste o banco, espelha os 13 parâmetros do slot na RAM ao vivo e
+        relê os 48 bytes para conferir a persistência.
         """
         if slot not in P.SLOT_IDS:
             raise PedalError(f"Slot inválido: {slot}")
@@ -114,26 +119,38 @@ class BasePedal:
         for i, name in enumerate(P.PARAM_NAMES):
             bank[start + i] = clean[name]
 
+        # Se a IR externa estiver ativa, carrega o gabinete escolhido na RAM do DSP
+        # antes de persistir o preset. Um slot sem cabeçalho válido não deixa um preset
+        # permanentemente marcado como IR ativa sem uma IR carregada.
+        ir_loader = getattr(self, "apply_live_ir_from_cabinet", None)
+        if clean["irSection"] == 1 and callable(ir_loader):
+            ir_loader(clean["cabinet"])
+
         # Primeiro persiste os 48 bytes, mantendo intactos os outros dois slots.
         try:
-            accepted = self.write_memory(P.BANK_MEMORY, P.BANK_ADDRESS, bytes(bank))
+            self.write_memory(P.BANK_MEMORY, P.BANK_ADDRESS, bytes(bank))
         except PedalTimeout as exc:
             raise PedalTimeout(
                 "Timeout ao enviar o banco permanente A/B/C. Nenhum parâmetro ao vivo foi aplicado; "
                 "o resultado da gravação permanente precisa ser conferido antes de tentar novamente."
             ) from exc
-        if not accepted:
-            raise PedalError("O pedal recusou a gravação permanente do banco A/B/C.")
+        # ACK rawValue=0 aparece em capturas físicas mesmo quando o comando foi processado.
+        # A leitura de retorno do banco, abaixo, é a confirmação efetiva da persistência.
         if progress:
             progress(25)
         time.sleep(0.25)
 
+        # A seção IR precisa estar ativa antes da troca do Cabinet: o firmware
+        # só dispara a recarga automática da ROM quando irSection já está ligado.
+        live_order = tuple(
+            name for name in P.PARAM_NAMES if name not in ("irSection", "cabinet")
+        ) + ("irSection", "cabinet")
         # Depois espelha os parâmetros do slot selecionado na RAM ao vivo.
-        for i, name in enumerate(P.PARAM_NAMES):
+        for i, name in enumerate(live_order):
             value = clean[name]
             addr = P.live_param_address(name, slot)
             try:
-                accepted = self.write_memory(P.LIVE_PARAM_MEMORY, addr, bytes((value,)))
+                self.write_memory(P.LIVE_PARAM_MEMORY, addr, bytes((value,)))
             except PedalTimeout as exc:
                 # O banco já foi enviado. Não emitir rollback automático após timeout:
                 # uma resposta atrasada poderia ser confundida com a próxima gravação.
@@ -142,11 +159,8 @@ class BasePedal:
                     f"parâmetro '{name}', endereço 0x{addr:08X}. "
                     "Não repita a gravação; reconecte e leia os presets para conferir o estado."
                 ) from exc
-            if not accepted:
-                raise PedalError(
-                    f"O banco permanente já foi enviado, mas o pedal recusou {name} "
-                    f"(slot {slot}, endereço 0x{addr:08X}). Reconecte e leia os presets antes de tentar novamente."
-                )
+            # Não aborta por ACK negativo: o Cube Baby pode responder rawValue=0
+            # em writes ao vivo. Timeout continua sendo erro; o banco será relido ao final.
             if progress:
                 progress(25 + int((i + 1) / len(P.PARAM_NAMES) * 60))
             time.sleep(0.04)
@@ -296,15 +310,101 @@ class CubeBabyClient(BasePedal):
             return msg.accepted
 
 
+    # ---- carregamento de IR na RAM volátil do DSP -----------------------------
+    def _write_register(self, memory: int, address: int, value: int,
+                        timeout: float = DEFAULT_TIMEOUT) -> bool:
+        """Envia escrita de registrador 0x24; ACK é informativo, readback decide."""
+        msg = self._request(
+            P.encode_register_write_request(memory, address, value),
+            lambda m: m.kind == "ack" and m.envelope.checksum_valid,
+            timeout,
+        )
+        return msg.accepted
+
+    def _read_memory_chunks(self, memory: int, address: int, length: int,
+                            chunk_size: int = 113) -> bytes:
+        result = bytearray()
+        for offset in range(0, length, chunk_size):
+            size = min(chunk_size, length - offset)
+            chunk = self.read_memory(memory, address + offset, size)
+            if len(chunk) != size:
+                raise PedalError(
+                    f"Leitura incompleta da memória {memory}, endereço 0x{address + offset:08X}."
+                )
+            result.extend(chunk)
+            time.sleep(0.04)
+        return bytes(result)
+
+    def apply_live_ir_payload(self, payload: bytes) -> None:
+        """Carrega distance+512 samples (2052 bytes) na RAM de IR do DSP e confere."""
+        if len(payload) != 2052:
+            raise PedalError("Payload de IR ao vivo inválido: esperado 2052 bytes.")
+        with self._lock:
+            # Sequência confirmada no Cube Baby: desativa, configura, escreve,
+            # informa o tamanho e reativa a IR. ACK rawValue=0 não é falha conclusiva.
+            self.write_memory(4, 0x764, b"\x00")
+            time.sleep(0.08)
+            self._write_register(4, 0x764, 1)
+            time.sleep(0.08)
+            for offset in range(0, len(payload), 128):
+                self.write_memory(4, 0x768 + offset, payload[offset:offset + 128])
+                time.sleep(0.04)
+            self._write_register(4, 0x768, len(payload))
+            time.sleep(0.08)
+            self.write_memory(4, 0x764, b"\x01")
+            time.sleep(0.08)
+            self._write_register(4, 0x764, 1)
+            time.sleep(0.08)
+            verified = self._read_memory_chunks(4, 0x768, len(payload))
+            if verified != payload:
+                raise PedalError(
+                    "A IR foi enviada à RAM do DSP, mas a leitura de conferência não corresponde. "
+                    "Não repita a gravação ROM; reconecte e verifique o pedal."
+                )
+
+    def apply_live_ir_from_cabinet(self, cabinet: int) -> None:
+        """Lê o Cabinet 1..8 da ROM e carrega seu payload na RAM volátil do DSP."""
+        if not isinstance(cabinet, int) or not 1 <= cabinet <= 8:
+            raise PedalError("Para ativar IR externa, selecione um Cabinet entre 1 e 8.")
+        slot_index = cabinet - 1
+        address = 0x00069000 + slot_index * 0x1000
+        with self._lock:
+            sector = self._read_memory_chunks(0, address, 4096)
+            expected_marker = b"\x00\x00\x00\x00" if slot_index == 7 else b"\x01\x00\x00\x00"
+            if sector[:4] != expected_marker:
+                raise PedalError(
+                    f"Cabinet {cabinet} / IR {cabinet} ainda não tem o cabeçalho válido "
+                    "para este slot. Regrave essa IR com o Snow Rock 'n' Roll antes de "
+                    "ativá-la no preset. O banco A/B/C não foi alterado."
+                )
+            self.apply_live_ir_payload(sector[4:2056])
+
     def write_ir_slot(self, slot_index: int, sector: bytes, progress: Optional[Callable[[int], None]] = None) -> Path:
-        """Faz backup, apaga, grava e confere um setor IR de 4096 bytes."""
+        """Faz backup, apaga, grava e confere um setor IR de 4096 bytes.
+
+        Physical ROM writes are limited to the SINCO-CubeBaby identity validated
+        with a controlled factory-slot write, backup, and full readback.
+        """
+        if (not IR_WRITE_COMPATIBILITY_CONFIRMED
+                or self.device_name not in SUPPORTED_IR_DEVICE_IDENTITIES):
+            raise PedalError(
+                "Gravação de IR bloqueada por segurança: a compatibilidade foi validada "
+                "somente para o dispositivo SINCO-CubeBaby. Identidade conectada: "
+                f"{self.device_name or 'não identificada'}. Nenhum endereço foi apagado ou gravado."
+            )
         if not 0 <= int(slot_index) <= 7:
             raise PedalError("O slot IR deve estar entre 1 e 8.")
         if len(sector) != 4096:
             raise PedalError("Imagem IR interna inválida: esperado setor de 4096 bytes.")
+        slot_index = int(slot_index)
+        expected_marker = bytes((0, 0, 0, 0)) if slot_index == 7 else bytes((1, 0, 0, 0))
+        if bytes(sector[:4]) != expected_marker:
+            raise PedalError(
+                f"Cabeçalho incompatível com o destino IR {slot_index + 1}; gravação cancelada."
+            )
         with self._lock:
             memory = 0
-            address = 0x00069000 + int(slot_index) * 0x1000
+            address = 0x00069000 + slot_index * 0x1000
 
             # Backup integral antes de qualquer operação destrutiva.
             original = bytearray()
@@ -330,11 +430,8 @@ class CubeBabyClient(BasePedal):
                 )
             except PedalTimeout as exc:
                 raise PedalTimeout("Timeout ao apagar o slot IR. O backup foi preservado; não repita sem reler o slot.") from exc
-            if not ack.accepted:
-                raise PedalError(
-                    f"O pedal rejeitou o comando de apagar a IR {slot_index+1}. "
-                    f"Nenhum bloco foi gravado. Backup preservado: {backup_path}."
-                )
+            # ACK rawValue=0 é observado em operações Cube Baby; não é prova isolada
+            # de falha. O readback integral após a gravação decide se houve sucesso.
             time.sleep(0.25)
             if progress: progress(10)
 
@@ -342,12 +439,7 @@ class CubeBabyClient(BasePedal):
             for off in range(0, 4096, 128):
                 chunk = sector[off:off+128]
                 try:
-                    accepted = self.write_memory(memory, address + off, chunk)
-                    if not accepted:
-                        raise PedalError(
-                            f"O pedal rejeitou o bloco {off//128+1} da IR {slot_index+1}. "
-                            f"Backup anterior: {backup_path}. Não repita antes de ler o slot."
-                        )
+                    self.write_memory(memory, address + off, chunk)
                 except PedalTimeout as exc:
                     raise PedalTimeout(
                         f"Timeout ao gravar IR no slot {slot_index+1}, bloco {off//128+1}. "

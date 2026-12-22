@@ -35,7 +35,52 @@ def test_gravacao_preserva_os_outros_slots():
         assert result[slot]["delaySection"] == 1
 
 
+class IRLoadingSimulatedPedal(SimulatedPedal):
+    def __init__(self):
+        super().__init__()
+        self.loaded_cabinets = []
+
+    def apply_live_ir_from_cabinet(self, cabinet):
+        self.loaded_cabinets.append(cabinet)
+
+
+def test_preset_com_ir_ativa_carrega_cabinet_no_dsp():
+    pedal = IRLoadingSimulatedPedal()
+    before = pedal.read_memory(P.BANK_MEMORY, P.BANK_ADDRESS, P.PRESET_BANK_BYTES)
+    params = P.decode_preset_bank(before)["A"]
+    params["cabinet"] = 5
+    params["irSection"] = 1
+    pedal.write_all_params("A", params)
+    assert pedal.loaded_cabinets == [5]
+
+
+class OrderedSimulatedPedal(SimulatedPedal):
+    def __init__(self):
+        super().__init__()
+        self.live_write_order = []
+
+    def write_memory(self, memory, address, data):
+        if memory == P.LIVE_PARAM_MEMORY and address >= P.LIVE_PARAM_BASE_ADDRESS:
+            offset = address - P.LIVE_PARAM_BASE_ADDRESS
+            field_index = offset % P.PRESET_SLOT_BYTES
+            if field_index < len(P.PARAM_NAMES):
+                self.live_write_order.append(P.PARAM_NAMES[field_index])
+        return super().write_memory(memory, address, data)
+
+
+def test_ir_section_is_enabled_before_cabinet_change():
+    pedal = OrderedSimulatedPedal()
+    before = pedal.read_memory(P.BANK_MEMORY, P.BANK_ADDRESS, P.PRESET_BANK_BYTES)
+    params = P.decode_preset_bank(before)["A"]
+    params["irSection"] = 1
+    params["cabinet"] = 1
+    pedal.write_all_params("A", params)
+    assert pedal.live_write_order.index("irSection") < pedal.live_write_order.index("cabinet")
+
+
 if __name__ == "__main__":
     test_enderecos_live_dos_tres_slots()
     test_gravacao_preserva_os_outros_slots()
-    print("OK: endereços A/B/C e gravação simulada preservam os outros slots.")
+    test_preset_com_ir_ativa_carrega_cabinet_no_dsp()
+    test_ir_section_is_enabled_before_cabinet_change()
+    print("OK: endereços A/B/C, preservação, carga de IR e ordem de ativação.")
