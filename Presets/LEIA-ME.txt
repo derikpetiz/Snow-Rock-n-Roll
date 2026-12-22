@@ -4,6 +4,7 @@ Biblioteca de presets para CUVAVE / M-VAVE Cube Baby
 CONTEÚDO
 - Top 100 editorial de músicas e partes de guitarra, com símbolo visual original por banda.
 - Biblioteca adicional preservada.
+- Perfis de referência do banco físico atual: A — Guns N' Roses / Sweet Child O' Mine; B — Metallica / Master of Puppets; C — AC/DC / Back in Black.
 - Bandas: Guns N' Roses, Metallica, Nirvana, Led Zeppelin, AC/DC, Black Sabbath,
   Iron Maiden, Van Halen, Foo Fighters, Green Day, Red Hot Chili Peppers,
   Linkin Park, Audioslave, The Rolling Stones e Aerosmith.
@@ -16,6 +17,11 @@ COMO USAR
 5. Clique em Preparar no slot escolhido.
 6. Confira os parâmetros na aba Pedal.
 7. Só então clique em Gravar no pedal e confirme.
+
+BANCO FÍSICO DE REFERÊNCIA — 21/12/2026
+- A: Guns N' Roses — Sweet Child O' Mine (intro clean), Cabinet 6 / IR externa ativa.
+- B: Metallica — Master of Puppets (main riff), Cabinet 4 / IR externa ativa.
+- C: AC/DC — Back in Black (main riff), Cabinet 1 / IR externa ativa.
 
 IMPORTANTE
 - A/B/C são exclusivamente os três presets de música/solo.
