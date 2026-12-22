@@ -97,18 +97,21 @@ O protocolo e o mapa de memória foram verificados na unidade física identifica
 
 ### Validação física realizada em 21/12/2026
 
-Na unidade `SINCO-CubeBaby`:
-- IR 1 e IR 2: Marshall 1960A T75, marcador válido.
-- IR 4: Mesa Mark 4x12, marcador válido.
-- IR 6: Brutal 4x12 V30, marcador válido.
-- Preset A: Cabinet 2, IR ativa.
-- Preset B: Cabinet 6, IR ativa.
-- Preset C: Cabinet 4, IR ativa.
-- Os demais parâmetros de A/B/C foram preservados.
-- IR 3, 5, 7 e 8 não foram alteradas.
-- O banco final A/B/C e os quatro setores corrigidos foram lidos novamente.
+Na unidade SINCO-CubeBaby, as oito posições foram instaladas/auditadas por leitura integral de 4096 bytes:
+- IR 1 e 2: Marshall 1960A T75 (duas posições independentes).
+- IR 3: Mesa Rectifier 4x12.
+- IR 4: Mesa Mark 4x12.
+- IR 5: Vox AC30 Bright.
+- IR 6: Brutal 4x12 V30.
+- IR 7: Orange Custom 4x12.
+- IR 8: Soldano 412B.
+- Preset A: Cabinet 2 (Marshall), IR ativa.
+- Preset B: Cabinet 6 (Brutal 4x12), IR ativa.
+- Preset C: Cabinet 4 (Mesa Mark), IR ativa.
+- Todos os demais parâmetros de A/B/C foram preservados.
+- Os oito setores foram lidos novamente; todos têm 4096 bytes, marcador correto e 512 amostras não vazias.
 
-A validação técnica de memória foi concluída. A confirmação auditiva final no amplificador ainda depende de teste musical do usuário.
+A validação técnica de memória foi concluída. Henrique pode fazer agora a validação auditiva com fones na Cube Baby; quando o Meteoro chegar, será feita uma segunda validação no amplificador.
 
 ## 🏗️ Arquitetura
 
@@ -171,7 +174,7 @@ python tests/test_irfile.py
 python tests/test_live_ir.py
 ~~~
 
-Os cinco testes acima passaram localmente no Windows com Python 3.12. O GitHub Actions executa a suíte automaticamente. Testes offline/simulados não enviam comandos à pedaleira física; a validação física é documentada separadamente nesta seção.
+Os seis testes acima passaram localmente no Windows com Python 3.12. O GitHub Actions executa a mesma suíte automaticamente. Testes offline/simulados não enviam comandos à pedaleira física; a validação física é documentada separadamente nesta seção.
 
 ## 🛡️ Segurança e limitações
 
@@ -223,3 +226,5 @@ Projeto desenvolvido com apoio de ferramentas de inteligência artificial para i
 **Versão documentada:** 1.8.3
 
 Consulte também [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) para as referências de materiais de terceiros.
+
+[executed on device: Derik (471b0c7a-9b51-4342-be94-4c51fe7942d8)]
