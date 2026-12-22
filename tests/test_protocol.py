@@ -38,16 +38,16 @@ def test_endereco_dos_parametros():
     assert P.live_param_address("toneSection", "C") == 0x8000002C
 
 
-def test_ack_zero_significa_sucesso():
-    accepted = P.decode_message(P.encode_envelope(P.MSG_ACK, bytes([0])))
-    rejected = P.decode_message(P.encode_envelope(P.MSG_ACK, bytes([1])))
-    assert accepted.kind == "ack" and accepted.accepted is True
+def test_ack_nonzero_significa_sucesso():
+    rejected = P.decode_message(P.encode_envelope(P.MSG_ACK, bytes([0])))
+    accepted = P.decode_message(P.encode_envelope(P.MSG_ACK, bytes([1])))
     assert rejected.kind == "ack" and rejected.accepted is False
+    assert accepted.kind == "ack" and accepted.accepted is True
 
 
 if __name__ == "__main__":
     test_seven_bit_so_gera_bytes_validos_e_volta()
     test_round_trip_de_mensagens()
     test_endereco_dos_parametros()
-    test_ack_zero_significa_sucesso()
-    print("OK: codificação SysEx, round-trip, endereços A/B/C e ACK.")
+    test_ack_nonzero_significa_sucesso()
+    print("OK: codificação SysEx, round-trip, endereços A/B/C e ACK conforme captura física.")
