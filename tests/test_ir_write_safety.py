@@ -42,7 +42,7 @@ def run_case(apply_writes):
             try:
                 # Exercise readback behavior independently from the model guard.
                 with patch.object(client_module, "IR_WRITE_COMPATIBILITY_CONFIRMED", True):
-                    backup = client.write_ir_slot(0, b"\\x01" * 4096)
+                    backup = client.write_ir_slot(0, b"\x01" * 4096)
                 error = None
             except PedalError as exc:
                 backup = None
@@ -55,7 +55,7 @@ def run_case(apply_writes):
 def test_ir_write_is_blocked_for_unverified_standard_model():
     client = CubeBabyClient()
     try:
-        client.write_ir_slot(0, b"\\x01" * 4096)
+        client.write_ir_slot(0, b"\x01" * 4096)
     except PedalError as exc:
         assert "bloqueada por segurança" in str(exc)
         assert "Nenhum endereço foi apagado ou gravado" in str(exc)
