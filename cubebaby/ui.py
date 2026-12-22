@@ -295,7 +295,8 @@ class PedalTab(QWidget):
             self, "Confirmar gravação",
             f"Gravar o preset no slot {slot} da Cube Baby?\n\n"
             "O programa fará um backup do banco A/B/C antes de gravar, "
-            "preservará os outros dois slots e fará uma leitura de conferência.",
+            "preservará os outros dois slots e fará uma leitura de conferência. "
+            "Se IR ativa estiver marcada, carregará o Cabinet selecionado na RAM do DSP e conferirá os dados antes de salvar.",
             QMessageBox.Yes | QMessageBox.No, QMessageBox.No,
         )
         if answer != QMessageBox.Yes:
@@ -846,7 +847,7 @@ class AmplifierTab(QWidget):
                 self.win.status(f"IR não confirmada: {err}")
                 QMessageBox.warning(self, "Gravação não confirmada", str(err)); return
             self.win.status(f"IR {slot_index+1} gravada e conferida. Backup: {result}")
-            QMessageBox.information(self, "IR gravada", f"IR {slot_index+1} gravada e conferida por leitura.\n\nBackup anterior:\n{result}\n\nNo preset A/B/C, selecione Cabinet {slot_index+1}, marque IR ativa e grave o preset. A/B/C não são alterados pela instalação da IR.")
+            QMessageBox.information(self, "IR gravada", f"IR {slot_index+1} gravada e conferida por leitura.\n\nBackup anterior:\n{result}\n\nNo preset A/B/C, selecione Cabinet {slot_index+1}, marque IR ativa e grave o preset. Ao gravar, o Snow Rock 'n' Roll transfere a IR para a RAM do DSP e verifica a leitura. A/B/C não são alterados pela instalação da IR.")
         self.win.runner.submit(lambda: pedal.write_ir_slot(slot_index, sector, progress=lambda value: self.win.runner.progress.emit(value)), done)
 
     def add_item(self) -> None:
