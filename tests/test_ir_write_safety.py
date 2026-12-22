@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from cubebaby.client import CubeBabyClient, PedalError
+from cubebaby.client import CubeBabyClient, PedalError, IR_WRITE_COMPATIBILITY_CONFIRMED
 
 
 class FakeIRClient(CubeBabyClient):
@@ -39,7 +39,20 @@ def run_case(erase_accepted, write_accepted):
             raise AssertionError("Expected the IR write to be rejected")
 
 
+
+def test_ir_write_is_blocked_for_unverified_standard_model():
+    client = CubeBabyClient()
+    try:
+        client.write_ir_slot(0, b"\\x01" * 4096)
+    except PedalError as exc:
+        assert "bloqueada por segurança" in str(exc)
+        assert "Nenhum endereço foi apagado ou gravado" in str(exc)
+    else:
+        raise AssertionError("IR flash write must fail closed until model compatibility is verified")
+    assert IR_WRITE_COMPATIBILITY_CONFIRMED is False
+
 def main():
+    test_ir_write_is_blocked_for_unverified_standard_model()
     msg, calls, backups = run_case(False, True)
     assert "rejeitou o comando de apagar" in msg
     assert calls == 0
