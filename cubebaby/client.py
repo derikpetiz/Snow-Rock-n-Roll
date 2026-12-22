@@ -120,14 +120,14 @@ class BasePedal:
 
         # Primeiro persiste os 48 bytes, mantendo intactos os outros dois slots.
         try:
-            accepted = self.write_memory(P.BANK_MEMORY, P.BANK_ADDRESS, bytes(bank))
+            self.write_memory(P.BANK_MEMORY, P.BANK_ADDRESS, bytes(bank))
         except PedalTimeout as exc:
             raise PedalTimeout(
                 "Timeout ao enviar o banco permanente A/B/C. Nenhum parâmetro ao vivo foi aplicado; "
                 "o resultado da gravação permanente precisa ser conferido antes de tentar novamente."
             ) from exc
-        if not accepted:
-            raise PedalError("O pedal recusou a gravação permanente do banco A/B/C.")
+        # ACK rawValue=0 aparece em capturas físicas mesmo quando o comando foi processado.
+        # A leitura de retorno do banco, abaixo, é a confirmação efetiva da persistência.
         if progress:
             progress(25)
         time.sleep(0.25)
@@ -137,7 +137,7 @@ class BasePedal:
             value = clean[name]
             addr = P.live_param_address(name, slot)
             try:
-                accepted = self.write_memory(P.LIVE_PARAM_MEMORY, addr, bytes((value,)))
+                self.write_memory(P.LIVE_PARAM_MEMORY, addr, bytes((value,)))
             except PedalTimeout as exc:
                 # O banco já foi enviado. Não emitir rollback automático após timeout:
                 # uma resposta atrasada poderia ser confundida com a próxima gravação.
@@ -146,11 +146,8 @@ class BasePedal:
                     f"parâmetro '{name}', endereço 0x{addr:08X}. "
                     "Não repita a gravação; reconecte e leia os presets para conferir o estado."
                 ) from exc
-            if not accepted:
-                raise PedalError(
-                    f"O banco permanente já foi enviado, mas o pedal recusou {name} "
-                    f"(slot {slot}, endereço 0x{addr:08X}). Reconecte e leia os presets antes de tentar novamente."
-                )
+            # Não aborta por ACK negativo: o Cube Baby pode responder rawValue=0
+            # em writes ao vivo. Timeout continua sendo erro; o banco será relido ao final.
             if progress:
                 progress(25 + int((i + 1) / len(P.PARAM_NAMES) * 60))
             time.sleep(0.04)
@@ -346,11 +343,8 @@ class CubeBabyClient(BasePedal):
                 )
             except PedalTimeout as exc:
                 raise PedalTimeout("Timeout ao apagar o slot IR. O backup foi preservado; não repita sem reler o slot.") from exc
-            if not ack.accepted:
-                raise PedalError(
-                    f"O pedal rejeitou o comando de apagar a IR {slot_index+1}. "
-                    f"Nenhum bloco foi gravado. Backup preservado: {backup_path}."
-                )
+            # ACK rawValue=0 é observado em operações Cube Baby; não é prova isolada
+            # de falha. O readback integral após a gravação decide se houve sucesso.
             time.sleep(0.25)
             if progress: progress(10)
 
@@ -358,12 +352,7 @@ class CubeBabyClient(BasePedal):
             for off in range(0, 4096, 128):
                 chunk = sector[off:off+128]
                 try:
-                    accepted = self.write_memory(memory, address + off, chunk)
-                    if not accepted:
-                        raise PedalError(
-                            f"O pedal rejeitou o bloco {off//128+1} da IR {slot_index+1}. "
-                            f"Backup anterior: {backup_path}. Não repita antes de ler o slot."
-                        )
+                    self.write_memory(memory, address + off, chunk)
                 except PedalTimeout as exc:
                     raise PedalTimeout(
                         f"Timeout ao gravar IR no slot {slot_index+1}, bloco {off//128+1}. "
