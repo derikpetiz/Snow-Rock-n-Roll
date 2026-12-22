@@ -10,6 +10,10 @@ from typing import Callable, Optional
 from . import protocol as P
 
 DEFAULT_TIMEOUT = 2.0
+
+# IR flash map is model-specific. Keep physical writes disabled until the
+# connected device exposes a verified model/flash layout.
+IR_WRITE_COMPATIBILITY_CONFIRMED = False
 NAME_HINTS = ("cube", "mvave", "m-vave", "cuvave")
 
 
@@ -297,7 +301,19 @@ class CubeBabyClient(BasePedal):
 
 
     def write_ir_slot(self, slot_index: int, sector: bytes, progress: Optional[Callable[[int], None]] = None) -> Path:
-        """Faz backup, apaga, grava e confere um setor IR de 4096 bytes."""
+        """Faz backup, apaga, grava e confere um setor IR de 4096 bytes.
+
+        Deliberately fail closed: the current flash map was verified for Cube Baby
+        AC, while this project owner's pedal is the standard Cube Baby. Do not
+        erase/write flash until a read-only model probe and matching map exist.
+        """
+        if not IR_WRITE_COMPATIBILITY_CONFIRMED:
+            raise PedalError(
+                "Gravação de IR bloqueada por segurança: o modelo conectado é Cube Baby "
+                "convencional e o mapa de memória deste gravador ainda não foi validado "
+                "para ele. Nenhum endereço foi apagado ou gravado. Os presets A/B/C "
+                "continuam disponíveis."
+            )
         if not 0 <= int(slot_index) <= 7:
             raise PedalError("O slot IR deve estar entre 1 e 8.")
         if len(sector) != 4096:
