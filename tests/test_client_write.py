@@ -35,7 +35,27 @@ def test_gravacao_preserva_os_outros_slots():
         assert result[slot]["delaySection"] == 1
 
 
+class IRLoadingSimulatedPedal(SimulatedPedal):
+    def __init__(self):
+        super().__init__()
+        self.loaded_cabinets = []
+
+    def apply_live_ir_from_cabinet(self, cabinet):
+        self.loaded_cabinets.append(cabinet)
+
+
+def test_preset_com_ir_ativa_carrega_cabinet_no_dsp():
+    pedal = IRLoadingSimulatedPedal()
+    before = pedal.read_memory(P.BANK_MEMORY, P.BANK_ADDRESS, P.PRESET_BANK_BYTES)
+    params = P.decode_preset_bank(before)["A"]
+    params["cabinet"] = 5
+    params["irSection"] = 1
+    pedal.write_all_params("A", params)
+    assert pedal.loaded_cabinets == [5]
+
+
 if __name__ == "__main__":
     test_enderecos_live_dos_tres_slots()
     test_gravacao_preserva_os_outros_slots()
-    print("OK: endereços A/B/C e gravação simulada preservam os outros slots.")
+    test_preset_com_ir_ativa_carrega_cabinet_no_dsp()
+    print("OK: endereços A/B/C, preservação dos slots e carga de IR ativa.")
