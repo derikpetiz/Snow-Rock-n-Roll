@@ -5,7 +5,7 @@
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![PySide6](https://img.shields.io/badge/UI-PySide6-41CD52?logo=qt&logoColor=white)](https://doc.qt.io/qtforpython/)
 [![Tests](https://github.com/derikpetiz/Snow-Rock-n-Roll/actions/workflows/tests.yml/badge.svg)](https://github.com/derikpetiz/Snow-Rock-n-Roll/actions/workflows/tests.yml)
-![Version](https://img.shields.io/badge/Versão-1.8.3-b22222)
+![Version](https://img.shields.io/badge/Versão-1.8.4-b22222)
 ![Platform](https://img.shields.io/badge/Plataforma-Windows%2010%2F11-blue)
 
 Aplicativo desktop para organizar, personalizar e preparar presets de guitarra e respostas de gabinete (IRs) para a pedaleira **CUVAVE / M-VAVE Cube Baby convencional**.
@@ -105,13 +105,14 @@ Na unidade SINCO-CubeBaby, as oito posições foram instaladas/auditadas por lei
 - IR 6: Brutal 4x12 V30.
 - IR 7: Orange Custom 4x12.
 - IR 8: Soldano 412B.
-- Preset A: Cabinet 2 (Marshall), IR ativa.
-- Preset B: Cabinet 6 (Brutal 4x12), IR ativa.
-- Preset C: Cabinet 4 (Mesa Mark), IR ativa.
-- Todos os demais parâmetros de A/B/C foram preservados.
+- Preset A: Guns N' Roses — Sweet Child O' Mine (intro clean), Cabinet 6 (Brutal 4x12 V30), IR externa ativa.
+- Preset B: Metallica — Master of Puppets (main riff), Cabinet 4 (Mesa Mark), IR externa ativa.
+- Preset C: AC/DC — Back in Black (main riff), Cabinet 1 (Marshall 1960A T75), IR externa ativa.
+- O Preset C foi atualizado em 21/12/2026 a partir do perfil autoral `Presets/Top 100/041_ac_dc_back_in_black_main_riff.json`.
+- A e B foram preservados byte a byte durante a atualização de C; o banco completo foi relido e comparado após a gravação.
 - Os oito setores foram lidos novamente; todos têm 4096 bytes, marcador correto e 512 amostras não vazias.
 
-A validação técnica de memória foi concluída. Henrique pode fazer agora a validação auditiva com fones na Cube Baby; quando o Meteoro chegar, será feita uma segunda validação no amplificador.
+A validação técnica de memória foi concluída. A validação auditiva dos três timbres com fones ainda está pendente; depois será repetida no amplificador Meteoro Space Junior 35GS.
 
 ## 🏗️ Arquitetura
 
@@ -224,7 +225,7 @@ Projeto desenvolvido com apoio de ferramentas de inteligência artificial para i
 - Os símbolos visuais das bandas são identificadores originais, não logotipos oficiais.
 - IRs e fotografias de terceiros permanecem sujeitos aos direitos e condições de uso de seus autores.
 
-**Versão documentada:** 1.8.3
+**Versão documentada:** 1.8.4
 
 Consulte também [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) para as referências de materiais de terceiros.
 
