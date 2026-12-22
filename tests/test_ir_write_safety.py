@@ -14,6 +14,7 @@ class FakeIRClient(CubeBabyClient):
         super().__init__()
         self.apply_writes = apply_writes
         self.write_calls = 0
+        self.device_name = "SINCO-CubeBaby"
         self.memory = bytearray(4096)
 
     def read_memory(self, memory, address, length, timeout=1.0):
@@ -42,7 +43,8 @@ def run_case(apply_writes):
             try:
                 # Exercise readback behavior independently from the model guard.
                 with patch.object(client_module, "IR_WRITE_COMPATIBILITY_CONFIRMED", True):
-                    backup = client.write_ir_slot(0, b"\x01" * 4096)
+                    sector = bytes((1, 0, 0, 0)) + bytes((1,)) * 4092
+                    backup = client.write_ir_slot(0, sector)
                 error = None
             except PedalError as exc:
                 backup = None
@@ -52,20 +54,22 @@ def run_case(apply_writes):
             return error, client.write_calls, backup_ok, backup
 
 
-def test_ir_write_is_blocked_for_unverified_standard_model():
+def test_ir_write_is_blocked_for_unverified_model_identity():
     client = CubeBabyClient()
+    client.device_name = "UNKNOWN-CubeBaby"
     try:
-        client.write_ir_slot(0, b"\x01" * 4096)
+        with patch.object(client_module, "IR_WRITE_COMPATIBILITY_CONFIRMED", True):
+            client.write_ir_slot(0, bytes((1, 0, 0, 0)) + bytes(4092))
     except PedalError as exc:
-        assert "bloqueada por segurança" in str(exc)
+        assert "validada somente para o dispositivo SINCO-CubeBaby" in str(exc)
         assert "Nenhum endereço foi apagado ou gravado" in str(exc)
     else:
-        raise AssertionError("IR flash write must fail closed until model compatibility is confirmed")
-    assert IR_WRITE_COMPATIBILITY_CONFIRMED is False
+        raise AssertionError("IR flash write must be blocked for unknown hardware identities")
+    assert IR_WRITE_COMPATIBILITY_CONFIRMED is True
 
 
 def main():
-    test_ir_write_is_blocked_for_unverified_standard_model()
+    test_ir_write_is_blocked_for_unverified_model_identity()
 
     # A negative ACK must not override a byte-for-byte successful readback.
     error, calls, backups, backup = run_case(True)
@@ -81,7 +85,7 @@ def main():
     assert backups is True
     assert backup is None
 
-    print("OK: guard bloqueia hardware não validado; readback integral decide sucesso apesar do ACK negativo.")
+    print("OK: identidade não validada é bloqueada; readback integral decide sucesso apesar do ACK negativo.")
 
 
 if __name__ == "__main__":
