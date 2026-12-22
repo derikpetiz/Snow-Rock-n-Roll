@@ -140,8 +140,13 @@ class BasePedal:
             progress(25)
         time.sleep(0.25)
 
+        # A seção IR precisa estar ativa antes da troca do Cabinet: o firmware
+        # só dispara a recarga automática da ROM quando irSection já está ligado.
+        live_order = tuple(
+            name for name in P.PARAM_NAMES if name not in ("irSection", "cabinet")
+        ) + ("irSection", "cabinet")
         # Depois espelha os parâmetros do slot selecionado na RAM ao vivo.
-        for i, name in enumerate(P.PARAM_NAMES):
+        for i, name in enumerate(live_order):
             value = clean[name]
             addr = P.live_param_address(name, slot)
             try:
