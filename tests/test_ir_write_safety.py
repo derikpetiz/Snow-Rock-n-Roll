@@ -5,6 +5,7 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import patch
 
+import cubebaby.client as client_module
 from cubebaby.client import CubeBabyClient, PedalError, IR_WRITE_COMPATIBILITY_CONFIRMED
 
 
@@ -31,7 +32,9 @@ def run_case(erase_accepted, write_accepted):
         with patch.object(Path, "home", return_value=Path(tmp)):
             client = FakeIRClient(erase_accepted, write_accepted)
             try:
-                client.write_ir_slot(0, b"\x01" * 4096)
+                # Exercise legacy ACK handling independently from the model guard.
+                with patch.object(client_module, "IR_WRITE_COMPATIBILITY_CONFIRMED", True):
+                    client.write_ir_slot(0, b"\x01" * 4096)
             except PedalError as exc:
                 backups = list((Path(tmp) / "Documents").rglob("*.bin"))
                 backup_ok = len(backups) == 1 and backups[0].stat().st_size == 4096
