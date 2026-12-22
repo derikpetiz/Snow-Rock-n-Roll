@@ -171,6 +171,7 @@ python tests/test_protocol.py
 python tests/test_client_write.py
 python tests/test_ir_write_safety.py
 python tests/test_irfile.py
+python tests/test_library_integrity.py
 python tests/test_live_ir.py
 ~~~
 
